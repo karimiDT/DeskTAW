@@ -1,0 +1,6 @@
+{
+  "name": "DESKTAW — TAW Desktop Ecosystem",
+  "description": "Your Phone. Your Desktop. Your TAW. Desktop launcher workspace featuring floating apps, dual-row taskbar, TAW Start Orb, modular virtual keyboard with Persian/English voice input, engraved touchpad pointer, TAW Browser, and TAW Studio.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --taw-bg-deep: #040a1a;
+    --taw-bg-midnight: #09173d;
+    --taw-surface-matte: rgba(6, 13, 33, 0.94);
+    --taw-surface-glass: rgba(14, 28, 66, 0.84);
+    --taw-gold-100: #f3dfb8;
+    --taw-gold-300: #d4b175;
+    --taw-gold-500: #b28846;
+    --taw-gold-700: #7a5a26;
+    --taw-font-sans: 'Vazirmatn', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --taw-font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--taw-font-sans);
+    background-color: var(--taw-bg-deep);
+    color: #f1f5f9;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"] {
+    user-select: text;
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--taw-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-bottom-inset {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-top-inset {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Lightweight compositor-friendly glass panel (10px blur instead of heavy 24px+ for 60 FPS mobile) */
+.taw-glass-panel {
+  background: linear-gradient(160deg, rgba(16, 34, 80, 0.9) 0%, rgba(7, 15, 38, 0.95) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 177, 117, 0.28);
+  box-shadow:
+    0 12px 28px rgba(2, 6, 20, 0.55),
+    inset 0 1px 0 rgba(243, 223, 184, 0.16);
+}
+
+.taw-matte-deck {
+  background: linear-gradient(180deg, rgba(8, 16, 40, 0.96) 0%, rgba(4, 9, 24, 0.99) 100%);
+  border-top: 1px solid rgba(212, 177, 117, 0.24);
+}
+
+/* Sculpted 3D Keyboard Keycaps — bright upper bevel, subtle lower base step, zero expensive blur */
+.taw-keycap {
+  background: linear-gradient(180deg, #1d3269 0%, #12214c 58%, #0b1636 100%);
+  border: 1px solid rgba(212, 177, 117, 0.26);
+  border-top-color: rgba(243, 223, 184, 0.42);
+  box-shadow:
+    0 2px 0 rgba(2, 6, 18, 0.92),
+    0 3px 5px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 248, 232, 0.16);
+  transition: transform 70ms cubic-bezier(0.16, 1, 0.3, 1), border-color 90ms ease, background 90ms ease;
+}
+
+.taw-keycap:hover {
+  border-color: rgba(212, 177, 117, 0.56);
+  border-top-color: rgba(243, 223, 184, 0.72);
+  background: linear-gradient(180deg, #253f82 0%, #172a5e 60%, #0e1c42 100%);
+}
+
+.taw-keycap:active,
+.taw-keycap.is-pressed {
+  transform: translateY(1.5px) scale(0.975);
+  box-shadow:
+    0 0.5px 0 rgba(2, 6, 18, 0.92),
+    inset 0 1px 3px rgba(0, 0, 0, 0.55);
+  border-color: rgba(243, 223, 184, 0.78);
+  background: linear-gradient(180deg, rgba(178, 136, 70, 0.38) 0%, rgba(122, 90, 38, 0.48) 100%);
+}
+
+.taw-keycap.is-locked {
+  border-color: rgba(243, 223, 184, 0.85);
+  background: linear-gradient(180deg, rgba(212, 177, 117, 0.32) 0%, rgba(122, 90, 38, 0.42) 100%);
+  color: #f3dfb8;
+}
+
+/* Custom sleek scrollbars */
+.taw-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.taw-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.taw-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 177, 117, 0.25);
+  border-radius: 999px;
+}
+
+.taw-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 177, 117, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
